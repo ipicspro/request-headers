@@ -12,6 +12,7 @@ try:
 except:
     class fake_setttings():
         BROWSERS_COUNT_LIMIT = 100
+
 from fake_useragent import FakeUserAgentError
 from bs4 import BeautifulSoup as bs
 # import time
@@ -5828,6 +5829,7 @@ class useragents():
     '''
     def __init__(self, type_resource=0):
         self.ua_fake = None
+        self.used_limit = 50
         self.used = 0
         self.ua_list = []
         self.type = type_resource
@@ -5839,6 +5841,7 @@ class useragents():
         else:
             try:
                 if self.used == fake_setttings.BROWSERS_COUNT_LIMIT: self.ua_fake.update
+                # if self.used == self.used_limit: self.ua_fake.update
                 a = self.ua_fake.random
                 self.used += 1
                 return a
