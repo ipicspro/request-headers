@@ -7,11 +7,11 @@ from . import request_headers
 # from . import web_test_list, UA_List, SS_List
 # from . import UserAgent, fake_setttings, FakeUserAgentError
 
-useragents = request_headers.useragents()
-proxies = request_headers.proxies()
-referers = request_headers.referers()
-screensizes = request_headers.screensizes()
-randomseeds = request_headers.random_list
+useragents = request_headers.USERAGENTS()
+proxies = request_headers.PROXIES()
+referers = request_headers.REFERERS()
+screensizes = request_headers.SCREENSIZES()
+randomseeds = request_headers.RANDOMSEEDS
 
 ConnectionError = request_headers.ConnectionError
 ReadTimeout = request_headers.ReadTimeout
@@ -20,9 +20,9 @@ UserAgent = request_headers.UserAgent
 fake_setttings = request_headers.fake_setttings
 FakeUserAgentError = request_headers.FakeUserAgentError
 
-rf_list = request_headers.rf().l
-ua_list = request_headers.ua().l
-ss_list = request_headers.ss().l
+rf_list = request_headers.RF().l
+ua_list = request_headers.UA().l
+ss_list = request_headers.SS().l
 
 # depricated
 # USERAGENTS = useragents

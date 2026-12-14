@@ -86,7 +86,7 @@ def check_proxies(pr, wu, ua):
     return proxies
 
 
-class ua():
+class UA():
     '''
         request from sql web_useragent x1000 each
             'Chrome/14'
@@ -4542,7 +4542,7 @@ class ss_large():
         '999x1838',
     ]
 
-class ss():
+class SS():
     l = [
         '480x480',
         '480x576',
@@ -4981,7 +4981,7 @@ class ss():
         '937x925',
     ]
 
-class rf():
+class RF():
     l = [
         'https://forums.macrumors.com/',
         'https://www.dna.fi/',
@@ -5793,7 +5793,7 @@ class rf():
 
 
 # random list from fed sources
-class random_list():
+class RANDOMSEEDS():
     '''
     list generator, returns item from the list from top and then make it as last
     '''
@@ -5823,7 +5823,7 @@ class random_list():
 
 
 # useragent generator
-class useragents():
+class USERAGENTS():
     '''
     user agent generator, every next UA is new
     '''
@@ -5848,7 +5848,7 @@ class useragents():
             except: return useragents_default
     
     def activate_ua(self):
-        self.ua_list = random_list(ua().l, 'list')
+        self.ua_list = RANDOMSEEDS(UA().l, 'list')
 
     def activate_fua(self):
         try:
@@ -5861,13 +5861,13 @@ class useragents():
 
 
 # screen size generator
-class screensizes():
+class SCREENSIZES():
     '''screen size generator, every next screen size is new'''
     def __init__(self):
         self.l = []
-        self.l = random_list(ss().l, 'list')
+        self.l = RANDOMSEEDS(SS().l, 'list')
         self.double = []
-        self.double = random_list([0,1], 'minmax')
+        self.double = RANDOMSEEDS([0,1], 'minmax')
     def get(self):
         d = self.double.get()
         if d == 0: return self.l.get()
@@ -5882,25 +5882,25 @@ class screensizes():
 
 
 # referer generator
-class referers():
+class REFERERS():
     '''weburl test generator, every next url is new'''
     def __init__(self):
         self.l = []
-        self.l = random_list(rf().l, 'list')
+        self.l = RANDOMSEEDS(RF().l, 'list')
     def get(self):
         return self.l.get()
 
 
 
 # proxy generator
-class proxies():
+class PROXIES():
     ''' proxy generator, every next proxy is always new '''
 
     def __init__(self, **kwargs):
 
-        self.rf = referers()
+        self.rf = REFERERS()
         self.u = []
-        self.u = useragents()  # generate list of user agents
+        self.u = USERAGENTS()  # generate list of user agents
         self.ua = self.u.get()
         self.headers = {'User-Agent': self.ua}
         self.timeout = 10
@@ -6110,7 +6110,14 @@ class proxies():
 # SCREENSIZES = screensizes
 # RANDOMSEEDS = random_list
 
-
+useragents = USERAGENTS()
+proxies = PROXIES()
+referers = REFERERS()
+screensizes = SCREENSIZES()
+randomseeds = RANDOMSEEDS
+rf_list = RF().l
+ua_list = UA().l
+ss_list = SS().l
 
 # # check test urls
     # r = requests.Session()
