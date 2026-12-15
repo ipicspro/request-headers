@@ -87,7 +87,7 @@ def check_proxies(pr, wu, ua):
 
 
 class UA():
-    f'''
+    r'''
         request from sql web_useragent x1000 each
             'Chrome/14'
             'Windows NT 10.0; Win64; x64'
